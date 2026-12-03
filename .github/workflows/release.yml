@@ -1,0 +1,106 @@
+name: Windows 便携版发布
+run-name: ${{ github.event_name == 'workflow_dispatch' && '验证 Windows 构建' || '发布 Windows 便携版' }} · ${{ github.ref_name }}
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 测试并打包 Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 核对发布标签
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          $tag = node --input-type=module -e "import { releaseTag } from './shared/releaseTag.mjs'; console.log(releaseTag(process.argv[1]))" $version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:GITHUB_REF_NAME -cne $tag) {
+            throw "标签 $env:GITHUB_REF_NAME 与项目版本 $version 不匹配，应为 $tag"
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+      - name: 安装锁定依赖
+        run: |
+          npm install --global pnpm@11.18.0
+          pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm package:portable
+      - name: 核对 EXE 文件版本和校验值
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $file = Get-Item -LiteralPath "release/Probe-$env:RELEASE_TAG-portable.exe"
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          if ($file.VersionInfo.ProductName -cne 'Probe' -or $file.VersionInfo.FileVersion -cne $version) { throw 'EXE 版本不符' }
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content -Raw -LiteralPath ($file.FullName + '.sha256')).TrimEnd() -cne "$hash  $($file.Name)") { throw 'EXE 校验失败' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64
+          path: |
+            release/Probe-${{ steps.version.outputs.tag }}-portable.exe
+            release/Probe-${{ steps.version.outputs.tag }}-portable.exe.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    name: 发布 GitHub Release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x64
+          path: release
+      - name: 上传并核对附件后公开
+        working-directory: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          exe="Probe-$TAG-portable.exe"
+          sha256sum --check "$exe.sha256"
+          if draft=$(gh release view "$TAG" --json isDraft --jq '.isDraft'); then
+            if [[ "$draft" == "false" ]]; then
+              echo "$TAG 已经发布，保留现有附件。"
+              exit 0
+            fi
+          else
+            gh release create "$TAG" --draft --verify-tag --title "Probe $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" "$exe" "$exe.sha256" --clobber
+          checked="$RUNNER_TEMP/verified-release"
+          gh release download "$TAG" --pattern "$exe*" --dir "$checked"
+          cmp "$exe.sha256" "$checked/$exe.sha256"
+          (cd "$checked" && sha256sum --check "$exe.sha256")
+          gh release edit "$TAG" --draft=false --latest

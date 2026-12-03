@@ -119,6 +119,17 @@ pnpm package:portable
 
 `pnpm build` 执行类型检查，并分别构建前端、Electron 主进程和 preload。`pnpm package:portable` 使用 electron-builder 生成 Windows x64 便携程序。构建中间文件位于 `.build/release`，分发文件为 `release/Probe-v1.0-portable.exe` 和同名 `.sha256` 文件。应用的包版本为 `1.0.0`，界面、检测报告及 GitHub 标签显示 `v1.0`。
 
+## 发布后续版本
+
+更新 `package.json` 的 `version`，提交并推送到 `main`，然后给要发布的提交打标签。项目版本 `1.1.0` 对应标签 `v1.1`，补丁版本 `1.0.1` 对应 `v1.0.1`。例如发布 `1.1.0` 时运行以下命令。
+
+```powershell
+git tag -a v1.1 -m "Probe v1.1"
+git push origin v1.1
+```
+
+GitHub Actions 会核对标签，在 Windows x64 上运行 lint、单元测试、类型检查和打包，校验 EXE 的版本与 SHA-256，再将程序和校验文件上传到 Release 草稿。工作流会回读附件，复核通过后公开此版本。也可以在仓库的 **Actions → Windows 便携版发布 → Run workflow** 手动验证构建，下载该次运行的 `windows-x64` 工件。
+
 ## 验证
 
 在 Windows 上按顺序运行以下检查。`test:e2e` 需要先完成生产构建。窗口测试会操作焦点，请等一项结束后再启动下一项。
