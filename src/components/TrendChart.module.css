@@ -1,0 +1,7 @@
+.chart { position: relative; width: 100%; padding-top: 12px; }
+.chart svg { width: 100%; height: 230px; display: block; }
+.compact svg { height: 155px; }
+.empty { position: absolute; inset: 12px 0 20px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 7px; background: linear-gradient(90deg, transparent, var(--surface) 24%, var(--surface) 76%, transparent); color: var(--muted); font-size: 12px; line-height: 1.7; }
+.empty strong { color: var(--secondary); font-size: 13px; font-weight: 500; }
+.emptyIcon { font-size: 30px; line-height: 32px; color: var(--accent); opacity: .45; }
+.axis { display: flex; justify-content: space-between; color: var(--muted); font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 11px; padding-left: 32px; margin-top: 7px; }

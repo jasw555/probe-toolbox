@@ -1,0 +1,79 @@
+{
+  "name": "probe-toolbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Probe · 深入底层，看见真实。硬件检测与系统排障工具箱",
+  "author": "Toolbox",
+  "license": "MIT",
+  "type": "module",
+  "main": "out-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm type-check && vite build && node scripts/buildElectron.mjs",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "node scripts/smoke.mjs",
+    "start": "electron .",
+    "package:portable": "pnpm build && electron-builder --win portable --x64 --publish never && node scripts/stagePortable.mjs",
+    "release:clean": "node scripts/cleanRelease.mjs"
+  },
+  "dependencies": {
+    "systeminformation": "5.33.16"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "45.0.0",
+    "electron-builder": "26.15.3",
+    "esbuild": "^0.27.0",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.2.2",
+    "vitest": "^3.2.4"
+  },
+  "build": {
+    "appId": "cn.qingzhou.toolbox",
+    "productName": "Probe",
+    "asar": true,
+    "directories": {
+      "output": ".build/release"
+    },
+    "files": [
+      "out-electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "assets/probe-icon.ico", "to": "probe-icon.ico" },
+      { "from": "assets/probe-icon-dark.ico", "to": "probe-icon-dark.ico" },
+      { "from": "assets/probe-tray.ico", "to": "probe-tray.ico" },
+      { "from": "assets/probe-tray-dark.ico", "to": "probe-tray-dark.ico" }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Probe-${version}-portable.${ext}",
+      "icon": "assets/probe-icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

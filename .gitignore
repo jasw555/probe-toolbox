@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+dist/
+out-electron/
+.build/
+release/
+test-results/
+*.log

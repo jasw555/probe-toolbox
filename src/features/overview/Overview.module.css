@@ -1,0 +1,69 @@
+.overview { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.identity { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 21px 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.identityText { min-width: 0; }
+.deviceLabel { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.identity h2 { font: 500 24px/1.35 var(--font-data); color: var(--text); letter-spacing: -.6px; margin: 7px 0 6px; overflow-wrap: anywhere; }
+.identity p { margin: 0; color: var(--secondary); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.identityMeta { display: flex; flex-direction: column; gap: 9px; flex-shrink: 0; border-left: 1px solid var(--line); padding-left: 24px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.identityMeta > span { display: flex; align-items: center; gap: 7px; }
+.identityMeta svg { color: var(--accent); }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.metric { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 19px 20px 17px; min-width: 0; }
+.metricTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--secondary); font-size: 12px; line-height: 1.5; }
+.metricIcon { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.metricValue { margin: 18px 0 11px; color: var(--text); font: 500 36px/1.1 var(--font-data); letter-spacing: -1.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metricValue small { color: var(--muted); font: 400 12px/1.5 var(--font-ui); margin-left: 7px; letter-spacing: 0; }
+.metric > p { margin: 0; font-size: 11px; line-height: 1.7; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.progress { height: 3px; background: var(--line); border-radius: 2px; margin-top: 14px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .5s; }
+.columns { display: grid; grid-template-columns: 1.08fr 1fr; gap: 20px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-width: 0; }
+.panelHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.panelHead h3 { font-size: 16px; margin: 0 0 6px; color: var(--text); font-weight: 600; display: flex; flex-wrap: wrap; gap: 9px; align-items: center; line-height: 1.5; }
+.panelHead p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.panelHead > button { color: var(--accent); background: none; border: none; font-size: 12px; padding: 3px 0; display: flex; align-items: center; gap: 3px; flex-shrink: 0; line-height: 1.5; }
+.panelHead > button:hover { color: var(--text); }
+.sessionBadge { background: var(--surface-muted); padding: 3px 6px; color: var(--muted); border-radius: 4px; font-size: 11px; font-weight: 400; line-height: 1.5; }
+.hardwareList { margin-top: 17px; }
+.hardwareRow { display: flex; align-items: center; width: 100%; padding: 13px 0; border: none; border-bottom: 1px solid var(--line); background: none; gap: 10px; text-align: left; font-size: 13px; line-height: 1.6; min-width: 0; }
+.hardwareRow:last-child { border-bottom: none; padding-bottom: 0; }
+.hardwareRow:hover .rowValue { color: var(--accent); }
+.rowIcon { color: var(--muted); display: flex; flex-shrink: 0; }
+.rowLabel { color: var(--secondary); width: 68px; flex-shrink: 0; font-size: 12px; }
+.rowValue { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: auto; min-width: 0; }
+.hardwareRow > svg { color: var(--subtle); flex-shrink: 0; }
+.pending { color: var(--muted); font-size: 13px; padding: 40px 5px; line-height: 1.8; }
+.chartLegend { display: flex; justify-content: flex-end; font-size: 11px; color: var(--secondary); gap: 16px; margin: 18px 0 1px; }
+.chartLegend span { display: flex; align-items: center; gap: 6px; }
+.chartLegend i { width: 6px; height: 6px; background: var(--chart-cpu); border-radius: 50%; }
+.chartLegend span:last-child i { background: var(--chart-gpu); }
+.temperatureNote { display: flex; align-items: flex-start; gap: 7px; font-size: 11px; line-height: 1.8; color: var(--muted); border-top: 1px solid var(--line); padding-top: 13px; margin-top: 15px; }
+.temperatureNote > svg { flex-shrink: 0; margin-top: 3px; }
+.toolSection { min-width: 0; }
+.sectionHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
+.sectionHead h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; line-height: 1.5; }
+.sectionHead h3 span { font-size: 12px; color: var(--muted); font-weight: 400; }
+.sectionHead > span { font-size: 11px; color: var(--muted); }
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.toolCard { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; padding: 17px 16px; gap: 12px; text-align: left; min-width: 0; }
+.toolCard:hover { border-color: var(--accent); background: var(--hover); }
+.toolIcon { display: flex; flex-shrink: 0; color: var(--accent); }
+.toolCard > div { min-width: 0; }
+.toolCard h4 { margin: 0 0 6px; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--text); }
+.toolCard p { margin: 0; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.toolCard > svg { margin-left: auto; color: var(--subtle); flex-shrink: 0; }
+.footnote { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; line-height: 1.8; padding-bottom: 4px; }
+.footnote > svg { flex-shrink: 0; color: var(--accent); }
+@media (max-width: 1200px) {
+  .identity { padding: 20px; }
+  .identity h2 { font-size: 22px; }
+  .identityMeta { padding-left: 20px; }
+  .metrics { gap: 12px; }
+  .metric { padding: 17px 15px; }
+  .metricValue { font-size: 32px; }
+  .columns { gap: 16px; }
+  .panel { padding: 18px; }
+  .rowLabel { width: 62px; }
+  .hardwareRow { gap: 7px; }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

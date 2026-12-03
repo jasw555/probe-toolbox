@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest';
+import { createLineSegments } from '../src/utils/chart';
+import { formatBytes } from '../src/utils/format';
+
+describe('监测读数展示', (): void => {
+  it('缺失读数切断趋势，避免伪造连续温度', (): void => {
+    const segments = createLineSegments([40, 42, null, 55, Number.NaN, null]);
+    expect(segments).toHaveLength(2);
+    expect(segments[0].split(' ')).toHaveLength(2);
+    expect(segments[1].split(' ')).toHaveLength(1);
+  });
+  it('没有读数时不绘制曲线', (): void => { expect(createLineSegments([null, null])).toEqual([]); });
+  it('高于 100 度的实际读数按轴上限绘制，不截成 100 度', (): void => {
+    expect(createLineSegments([110], 125)).toEqual(['32.0,43.0']);
+  });
+  it('正确换算内存与存储容量', (): void => {
+    expect(formatBytes(1024 ** 3 * 16)).toBe('16.0 GB');
+    expect(formatBytes(1024 ** 2 * 512)).toBe('512.0 MB');
+    expect(formatBytes(0)).toBe('—');
+  });
+});

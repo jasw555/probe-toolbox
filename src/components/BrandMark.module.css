@@ -1,0 +1,2 @@
+.mark { display: block; object-fit: contain; flex-shrink: 0; }
+:global([data-theme='dark']) .mark { filter: invert(1) hue-rotate(180deg) saturate(.6); }
