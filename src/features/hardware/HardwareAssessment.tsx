@@ -18,7 +18,7 @@ function scoreText(item: HardwareScore): string {
 export function HardwareAssessment({ assessment }: HardwareAssessmentProps): ReactElement | null {
   if (!assessment || !assessment.scoreItems.length) return null;
   return <section className={styles.assessment} data-testid="hardware-assessment-detail" aria-label="配置评分">
-    <header className={styles.header}><div><h2>配置评分</h2><p>基于当前硬件快照的本地规则结果，仅用于快速比较。</p></div><span>本地规则</span></header>
+    <header className={styles.header}><div><h2>配置评分</h2><p>根据当前硬件快照与本地规则估算，供配置比较</p></div></header>
     <div className={styles.summary}>
       <div className={styles.total}><span>电脑配置总分</span><strong>{assessment.totalScore === null ? '—' : <>{assessment.totalScore}<em>/100</em></>}</strong><small><b className={styles.grade}>{assessment.totalGrade}</b> · {assessment.totalLevel}</small></div>
     </div>

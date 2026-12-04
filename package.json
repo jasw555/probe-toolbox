@@ -1,6 +1,6 @@
 {
   "name": "probe-toolbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Probe · 深入底层，看见真实。硬件检测与系统排障工具箱",
   "author": "Toolbox",

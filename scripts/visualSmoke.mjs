@@ -116,11 +116,18 @@ try {
     // Windows 高 DPI 下窗口尺寸换算可能舍入 1px，按实际视口继续检查布局。
     await verify.poll(() => page.evaluate((width) => Math.abs(window.innerWidth - width), size.width)).toBeLessThanOrEqual(2);
     await verify.poll(() => page.evaluate((height) => Math.abs(window.innerHeight - height), size.height)).toBeLessThanOrEqual(2);
+    // 最小窗口也要一次显示所有功能入口，防止「维护与报告」再次被挤到首屏之外。
+    const navigation = page.getByRole('navigation', { name: '主要导航' });
+    await verify.poll(() => navigation.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
     for (const theme of ['light', 'dark']) {
       await selectTheme(theme);
       for (const [id, title] of pages) {
         await page.getByTestId(`nav-${id}`).click();
         await verify(page.getByRole('heading', { level: 1 })).toContainText(title);
+        if (id === 'keyboard' && size.width === 1080) {
+          const keyboard = page.getByTestId('keyboard-layout');
+          await verify.poll(() => keyboard.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+        }
         if (id === 'overview') {
           await verify(page.getByRole('button', { name: '重新采集硬件信息', exact: true })).toBeEnabled({ timeout: 60_000 });
           await verify(page.locator('main')).not.toContainText('正在读取电脑信息');

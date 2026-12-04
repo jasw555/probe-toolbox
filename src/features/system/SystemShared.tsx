@@ -6,7 +6,7 @@ import styles from './System.module.css';
 
 export interface ToolbarProps { busy: boolean; capturedAt?: string; refresh: () => void; children?: ReactNode }
 export function SnapshotToolbar({ busy, capturedAt, refresh, children }: ToolbarProps): ReactElement {
-  return <div className={styles.toolbar}><span className={styles.timestamp}>{busy ? <LoaderCircle size={14} className={styles.spinning} /> : <i className={styles.dot} />}{busy ? '正在采集…' : capturedAt ? `最后采集 ${formatTime(capturedAt)}` : '已就绪'}</span><div className={styles.actions}>{children}<button disabled={busy} onClick={refresh}><RefreshCw size={14} />刷新</button></div></div>;
+  return <div className={styles.toolbar}><span className={styles.timestamp}>{busy ? <LoaderCircle size={14} className={styles.spinning} /> : <i className={styles.dot} />}{busy ? '正在采集…' : capturedAt ? <>最后采集 <time dateTime={capturedAt}>{formatTime(capturedAt)}</time></> : '已就绪'}</span><div className={styles.actions}>{children}<button disabled={busy} onClick={refresh}><RefreshCw size={14} />刷新</button></div></div>;
 }
 
 export interface NoticesProps { error?: string; warnings?: string[] }

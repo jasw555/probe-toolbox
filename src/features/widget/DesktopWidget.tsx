@@ -53,10 +53,10 @@ export function DesktopWidget(): ReactElement {
       <button title="关闭悬浮窗（可在设置中重新开启）" aria-label="关闭悬浮窗" disabled={busy} onClick={(): void => { if (api) void action(() => api.hide()); }}><X size={14} /></button>
     </div></header>
     <div className={styles.metrics}>
-      <div><label><Cpu size={12} />CPU</label><strong data-testid="widget-cpu">{percentage(live?.cpuLoad ?? null)}</strong><span className={styles.track}><i style={{ width: `${live?.cpuLoad ?? 0}%` }} /></span></div>
-      <div title={live ? `${formatBytes(live.memoryUsed)} / ${formatBytes(live.memoryTotal)}` : '等待采集'}><label><MemoryStick size={12} />内存</label><strong data-testid="widget-memory">{percentage(memory)}</strong><span className={styles.track}><i style={{ width: `${memory ?? 0}%` }} /></span></div>
+      <div><span className={styles.metricLabel}><Cpu size={12} />CPU</span><strong data-testid="widget-cpu">{percentage(live?.cpuLoad ?? null)}</strong><span className={styles.track}><i style={{ transform: `scaleX(${(live?.cpuLoad ?? 0) / 100})` }} /></span></div>
+      <div title={live ? `${formatBytes(live.memoryUsed)} / ${formatBytes(live.memoryTotal)}` : '等待采集'}><span className={styles.metricLabel}><MemoryStick size={12} />内存</span><strong data-testid="widget-memory">{percentage(memory)}</strong><span className={styles.track}><i style={{ transform: `scaleX(${(memory ?? 0) / 100})` }} /></span></div>
     </div>
     <div className={styles.temperatures}>{temperatures.map(({ kind, sensor }): ReactElement => <span key={kind} title={sensor ? `${sensor.label} · ${sensor.source}` : '当前采集接口没有提供有效温度；可打开温度监测查看原因'}>{kind === 'cpu' ? 'CPU' : kind === 'gpu' ? 'GPU' : 'SSD'}<b>{sensor?.celsius !== undefined && sensor.celsius !== null ? `${sensor.celsius.toFixed(0)}°` : '—'}</b></span>)}</div>
-    <footer className={styles.footer} title={error ?? '拖动顶部移动；双击显示主界面。温度仅显示真实有效读数。'} role={error ? 'status' : undefined}><i className={error ? styles.error : undefined} />{error ? '采集暂不可用，正在重试' : live ? `更新于 ${formatTime(live.capturedAt)}` : '正在读取本机数据…'}</footer>
+    <footer className={styles.footer} title={error ?? '拖动顶部移动；双击显示主界面。温度仅显示真实有效读数。'} role={error ? 'status' : undefined}><i className={error ? styles.error : undefined} />{error ? '采集暂不可用，正在重试' : live ? <>更新于 <time dateTime={live.capturedAt}>{formatTime(live.capturedAt)}</time></> : '正在读取本机数据…'}</footer>
   </section>;
 }

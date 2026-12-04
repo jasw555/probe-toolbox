@@ -1,5 +1,7 @@
 @charset "UTF-8";
 :root {
+  --control-radius: 8px;
+  --panel-radius: 12px;
   --font-display: Georgia, Cambria, "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
   --font-ui: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
   --font-data: Consolas, "Cascadia Mono", "SFMono-Regular", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
@@ -31,8 +33,9 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 900px; }
+time { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
 button, input, textarea, select { font-family: var(--font-ui); }
-button { cursor: pointer; -webkit-app-region: no-drag; transition: background .15s, color .15s, border-color .15s; }
+button { cursor: pointer; -webkit-app-region: no-drag; transition: background-color .15s, color .15s, border-color .15s; }
 button:disabled { cursor: default; opacity: .5; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 button:focus:not(:focus-visible) { outline: none; }

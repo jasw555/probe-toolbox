@@ -1,4 +1,4 @@
-import { ArrowUpRight, Camera, ChevronRight, CircuitBoard, ClipboardCheck, Clock3, Cpu, HardDrive, Keyboard, Layers3, MemoryStick, Monitor, Mouse, Network, ShieldCheck, Thermometer, Waves } from 'lucide-react';
+import { ArrowUpRight, Camera, ChevronRight, CircuitBoard, ClipboardCheck, Cpu, HardDrive, Keyboard, Layers3, MemoryStick, Monitor, Mouse, Network, ShieldCheck, Thermometer } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactElement } from 'react';
 import type { PageId } from '../../../shared/contracts';
@@ -24,22 +24,25 @@ export function Overview({ computer, onNavigate }: OverviewProps): ReactElement 
   const cpuTemperature = live?.sensors.find((sensor): boolean => sensor.kind === 'cpu' && sensor.celsius !== null)?.celsius;
   const memoryPercent = live && live.memoryTotal > 0 ? live.memoryUsed / live.memoryTotal * 100 : null;
   return <div className={styles.overview}>
-    <section className={styles.identity} aria-label="本机身份信息">
-      <div className={styles.identityText}><span className={styles.deviceLabel}>当前设备</span>
-        <h2>{loading ? '正在读取电脑信息…' : hardware?.hostname || '欢迎使用 Probe'}</h2>
-        <p>{hardware?.osLabel || '硬件信息、温度监测与外设检测，都在这里。'}</p>
+    <section className={styles.summary} aria-label="本机概况">
+      <header className={styles.identity}>
+        <div className={styles.identityText}>
+          <span className={styles.deviceLabel}>当前设备</span>
+          <h2>{loading ? '正在读取电脑信息…' : hardware?.hostname || '本机'}</h2>
+          {hardware?.osLabel && <p>{hardware.osLabel}</p>}
+        </div>
+        <div className={styles.identityMeta}><ShieldCheck size={16} /><span>本机采集 · 无需安装驱动</span></div>
+      </header>
+      <div className={styles.metrics}>
+        <Metric label="CPU 使用率" value={live?.cpuLoad === null || !live ? '—' : live.cpuLoad.toFixed(1)} unit={live?.cpuLoad !== null && live ? '%' : ''} detail={hardware?.cpuLabel || '等待处理器信息'} percent={live?.cpuLoad ?? null} />
+        <Metric label="内存使用" value={live && live.memoryTotal > 0 ? (live.memoryUsed / 1024 ** 3).toFixed(1) : '—'} unit="GB" detail={live && live.memoryTotal > 0 ? `共 ${formatBytes(live.memoryTotal)} · ${memoryPercent?.toFixed(0)}% 已使用` : '等待内存信息'} percent={memoryPercent} />
+        <Metric label="CPU 温度" value={cpuTemperature === undefined || cpuTemperature === null ? '—' : cpuTemperature.toFixed(0)} unit={cpuTemperature !== undefined && cpuTemperature !== null ? '°C' : ''} detail={cpuTemperature === undefined || cpuTemperature === null ? '当前设备未提供传感器读数' : '当前传感器实际读数'} />
+        <Metric label="开机时长" value={live ? Math.floor(live.uptime / 3600).toString() : '—'} unit="小时" detail={live ? formatUptime(live.uptime) : '等待系统运行信息'} />
       </div>
-      <div className={styles.identityMeta}><span><ShieldCheck size={14} />本机采集</span><span><Waves size={14} />无需安装驱动</span><span>Windows 便携版</span></div>
     </section>
-    <div className={styles.metrics}>
-      <Metric icon={Cpu} label="CPU 使用率" value={live?.cpuLoad === null || !live ? '—' : live.cpuLoad.toFixed(1)} unit={live?.cpuLoad !== null && live ? '%' : ''} detail={hardware?.cpuLabel || '等待处理器信息'} percent={live?.cpuLoad ?? null} />
-      <Metric icon={MemoryStick} label="内存使用" value={live && live.memoryTotal > 0 ? (live.memoryUsed / 1024 ** 3).toFixed(1) : '—'} unit="GB" detail={live && live.memoryTotal > 0 ? `共 ${formatBytes(live.memoryTotal)} · ${memoryPercent?.toFixed(0)}% 已使用` : '等待内存信息'} percent={memoryPercent} />
-      <Metric icon={Thermometer} label="CPU 温度" value={cpuTemperature === undefined || cpuTemperature === null ? '—' : cpuTemperature.toFixed(0)} unit={cpuTemperature !== undefined && cpuTemperature !== null ? '°C' : ''} detail={cpuTemperature === undefined || cpuTemperature === null ? '当前设备未提供传感器读数' : '当前传感器实际读数'} />
-      <Metric icon={Clock3} label="开机时长" value={live ? Math.floor(live.uptime / 3600).toString() : '—'} unit="小时" detail={live ? formatUptime(live.uptime) : '等待系统运行信息'} />
-    </div>
     <div className={styles.columns}>
       <section className={styles.panel}>
-        <div className={styles.panelHead}><div><h3>硬件速览</h3><p>这台电脑的核心配置</p></div><button onClick={(): void => onNavigate('hardware')}>查看详情 <ChevronRight size={14} /></button></div>
+        <div className={styles.panelHead}><h3>硬件速览</h3><button onClick={(): void => onNavigate('hardware')}>查看详情 <ChevronRight size={14} /></button></div>
         <div className={styles.hardwareList}>
           {hardware?.groups.filter((group): boolean => group.id !== 'display').slice(0, 6).map((group): ReactElement => {
             const Icon = hardwareIcons[group.id] || Cpu;
@@ -48,20 +51,25 @@ export function Overview({ computer, onNavigate }: OverviewProps): ReactElement 
         </div>
       </section>
       <section className={styles.panel}>
-        <div className={styles.panelHead}><div><h3>温度趋势 <span className={styles.sessionBadge}>本次会话</span></h3><p>持续关注电脑的温度变化</p></div><button onClick={(): void => onNavigate('temperature')} aria-label="查看温度监测"><ArrowUpRight size={17} /></button></div>
+        <div className={styles.panelHead}><h3>温度趋势</h3><button onClick={(): void => onNavigate('temperature')} aria-label="查看温度监测">温度监测 <ChevronRight size={14} /></button></div>
         <div className={styles.chartLegend}><span><i /> CPU</span><span><i /> 显卡</span></div>
         <TrendChart history={history} compact />
-        <div className={styles.temperatureNote}><Thermometer size={13} /> 温度数据由设备传感器提供，可用性取决于硬件与驱动。</div>
+        <div className={styles.temperatureNote}><Thermometer size={13} /> 曲线取自本次会话的 CPU 与显卡传感器</div>
       </section>
     </div>
-    <section className={styles.toolSection}><div className={styles.sectionHead}><h3>常用功能 <span>检查设备，收集排障线索</span></h3><span>6 个快捷入口</span></div>
-      <div className={styles.tools}>{tools.map((tool): ReactElement => <button key={tool.page} className={styles.toolCard} onClick={(): void => onNavigate(tool.page)}><span className={styles.toolIcon}><tool.icon size={20} strokeWidth={1.7} /></span><div><h4>{tool.title}</h4><p>{tool.description}</p></div><ArrowUpRight size={17} /></button>)}</div>
+    <section className={styles.toolSection}><div className={styles.sectionHead}><h3>常用功能</h3></div>
+      <div className={styles.tools}>{tools.map((tool): ReactElement => <button key={tool.page} className={styles.toolCard} onClick={(): void => onNavigate(tool.page)}><span className={styles.toolIcon}><tool.icon size={16} strokeWidth={1.6} /></span><div><h4>{tool.title}</h4><p>{tool.description}</p></div><ArrowUpRight size={17} /></button>)}</div>
     </section>
     <div className={styles.footnote}><ShieldCheck size={13} /> 数据仅在本机处理。Probe 不会上传你的硬件信息。</div>
   </div>;
 }
 
-interface MetricProps { icon: LucideIcon; label: string; value: string; unit: string; detail: string; percent?: number | null }
-function Metric({ icon: Icon, label, value, unit, detail, percent }: MetricProps): ReactElement {
-  return <section className={styles.metric}><div className={styles.metricTop}><span>{label}</span><span className={styles.metricIcon}><Icon size={16} /></span></div><div className={styles.metricValue}>{value}<small>{unit}</small></div><p title={detail}>{detail}</p>{percent !== undefined && <div className={styles.progress}><span style={{ width: `${Math.min(100, Math.max(0, percent ?? 0))}%` }} /></div>}</section>;
+interface MetricProps { label: string; value: string; unit: string; detail: string; percent?: number | null }
+function Metric({ label, value, unit, detail, percent }: MetricProps): ReactElement {
+  return <section className={styles.metric}>
+    <span className={styles.metricTop}>{label}</span>
+    <div className={styles.metricValue}>{value}{unit && <small>{unit}</small>}</div>
+    <p title={detail}>{detail}</p>
+    {percent != null && <div className={styles.progress}><span style={{ transform: `scaleX(${Math.min(100, Math.max(0, percent)) / 100})` }} /></div>}
+  </section>;
 }

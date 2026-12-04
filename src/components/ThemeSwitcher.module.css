@@ -1,4 +1,4 @@
-.switcher { display: flex; gap: 2px; padding: 3px; margin: 14px 0 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-muted); }
-.switcher button { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; gap: 5px; padding: 6px 2px; border: 1px solid transparent; border-radius: 4px; color: var(--muted); background: transparent; font-size: 11px; }
+.switcher { display: flex; gap: 2px; padding: 4px; margin: 8px 0 0; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface-muted); }
+.switcher button { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; border: 1px solid transparent; border-radius: 4px; color: var(--muted); background: transparent; font-size: 11px; }
 .switcher button:hover { color: var(--text); background: var(--hover); }
 .switcher button[aria-pressed='true'] { color: var(--text); border-color: var(--control-border); background: var(--surface); }

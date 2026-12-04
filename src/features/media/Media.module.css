@@ -1,15 +1,15 @@
 .module { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.intro { display: flex; align-items: flex-start; gap: 10px; border-left: 2px solid var(--control-border); padding: 10px 14px; background: var(--surface-muted); color: var(--secondary); }
-.intro > svg { color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+.intro { display: flex; align-items: flex-start; gap: 8px; border-left: 2px solid var(--control-border); padding: 8px 12px; background: var(--surface-muted); color: var(--secondary); }
+.intro > svg { color: var(--muted); flex-shrink: 0; margin-top: 3px; }
 .intro > p { margin: 0; font-size: 12px; line-height: 1.8; }
-.card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.cardHeader { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
+.card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--panel-radius); background: var(--surface); }
+.cardHeader { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
 .cardHeader > div { min-width: 0; flex: 1; }
-.icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--secondary); background: var(--surface-muted); border-radius: var(--control-radius); }
 .cardHeader h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; color: var(--text); line-height: 1.5; }
 .cardHeader p { margin: 0; color: var(--secondary); font-size: 12px; line-height: 1.7; }
-.badge { margin-left: auto; white-space: nowrap; background: var(--surface-muted); border: 1px solid var(--line); color: var(--secondary); border-radius: 4px; padding: 4px 7px; font-size: 11px; line-height: 1.5; }
-.primaryButton, .secondaryButton, .confirmButton, .iconButton { display: inline-flex; justify-content: center; align-items: center; gap: 6px; min-height: 36px; padding: 8px 12px; border-radius: 6px; font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.badge { margin-left: auto; white-space: nowrap; background: transparent; color: var(--muted); border-radius: 4px; padding: 4px 0; font-size: 11px; line-height: 1.5; }
+.primaryButton, .secondaryButton, .confirmButton, .iconButton { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 36px; padding: 8px 12px; border-radius: var(--control-radius); font-size: 12px; line-height: 1.5; white-space: nowrap; }
 .primaryButton { border: 1px solid var(--button-primary-bg); color: var(--button-primary-fg); background: var(--button-primary-bg); }
 .primaryButton:hover { background: color-mix(in srgb, var(--button-primary-bg), var(--button-primary-fg) 9%); border-color: var(--button-primary-bg); }
 .secondaryButton, .iconButton { background: var(--surface); border: 1px solid var(--line); color: var(--secondary); }
@@ -20,22 +20,22 @@
 .iconButton { padding: 9px; }
 .speakerLayout { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 24px; align-items: center; }
 .channelButtons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.channelButtons button { display: flex; align-items: center; flex-direction: column; gap: 10px; padding: 19px 10px; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.channelButtons button { display: flex; align-items: center; flex-direction: column; gap: 8px; padding: 16px 12px; color: var(--secondary); background: var(--surface); border: 1px solid var(--line); border-radius: var(--control-radius); }
 .channelButtons button:hover { border-color: var(--accent); background: var(--surface-muted); }
 .channelButtons button strong { font-size: 14px; font-weight: 600; color: var(--text); }
 .channelButtons button small { font-size: 11px; color: var(--muted); line-height: 1.5; }
 .channelButtons .channelActive { background: var(--accent-soft); border-color: var(--accent); }
 .note { font-size: 11px; line-height: 1.8; color: var(--muted); margin: 12px 0 0; }
-.speakerSummary { display: flex; flex-direction: column; gap: 14px; align-items: center; border-left: 1px solid var(--line); padding-left: 23px; }
+.speakerSummary { display: flex; flex-direction: column; gap: 12px; align-items: center; border-left: 1px solid var(--line); padding-left: 20px; }
 .status { font-size: 12px; color: var(--secondary); line-height: 1.7; }
-.feedbackRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 17px; margin-top: 18px; border-top: 1px solid var(--line); }
+.feedbackRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 12px; margin-top: 16px; border-top: 1px solid var(--line); }
 .feedbackRow > span { flex: 1 1 100%; color: var(--secondary); font-size: 12px; line-height: 1.8; margin-bottom: 3px; }
 .inputGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.deviceActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.deviceActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
 .deviceActions .primaryButton { flex: 1 1 auto; }
 .selectField { position: relative; min-width: 0; }
 .selectField > span { display: block; color: var(--secondary); font-size: 12px; margin: 0 0 8px; }
-.selectTrigger { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 38px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 12px; text-align: left; }
+.selectTrigger { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 36px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--text); font-size: 12px; text-align: left; }
 .selectTrigger:hover { border-color: var(--accent); background: var(--surface-muted); }
 .selectTrigger:disabled { cursor: default; opacity: .6; }
 .selectTrigger > svg { flex-shrink: 0; color: var(--muted); }
@@ -43,25 +43,25 @@
 .overflowText > span { display: block; width: max-content; min-width: 100%; }
 .overflowText[data-overflow="true"] > span { animation: overflowScroll 12s ease-in-out infinite; }
 @keyframes overflowScroll { 0%, 15% { transform: translateX(0); } 75%, 90% { transform: translateX(calc(var(--overflow) * -1)); } 100% { transform: translateX(0); } }
-.selectOptions { position: absolute; left: 0; right: 0; top: calc(100% + 5px); z-index: 20; padding: 5px; max-height: 220px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px var(--shadow-color); border-radius: 6px; }
-.selectOptions button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 8px; min-height: 36px; min-width: 0; text-align: left; background: var(--surface); color: var(--text); border: none; border-radius: 4px; font-size: 12px; }
+.selectOptions { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; padding: 4px; max-height: 220px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px var(--shadow-color); border-radius: var(--control-radius); }
+.selectOptions button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; min-height: 36px; min-width: 0; text-align: left; background: var(--surface); color: var(--text); border: none; border-radius: 4px; font-size: 12px; }
 .selectOptions button > svg { flex-shrink: 0; color: var(--accent); }
 .selectOptions button:hover, .selectOptions button:focus-visible { background: var(--surface-muted); }
 .selectOptions .selectedOption { background: var(--accent-soft); color: var(--accent); }
-.meterBox { border: 1px solid var(--line); background: var(--surface-muted); padding: 18px 16px 15px; border-radius: 6px; }
+.meterBox { border: 1px solid var(--line); background: var(--surface-muted); padding: 16px; border-radius: var(--control-radius); }
 .meterHeading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
 .meterHeading > span { font-size: 12px; color: var(--secondary); }
 .meterHeading > strong { font: 500 24px/1.25 var(--font-data); color: var(--text); font-variant-numeric: tabular-nums; }
 .meterHeading small { font-weight: 400; font-size: 11px; color: var(--muted); }
-.meterTrack { width: 100%; height: 10px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.meterTrack > div { height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--success), var(--surface) 25%), var(--success) 70%, var(--warning)); transition: width .1s linear; }
+.meterTrack { width: 100%; height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.meterTrack > div { height: 100%; background: var(--accent); transition: transform .1s linear; transform-origin: left; }
 .meterBox p { color: var(--secondary); font-size: 12px; line-height: 1.7; margin: 12px 0 0; }
 .recordingRow { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 16px; }
 .recordingRow > span { color: var(--muted); font-size: 11px; line-height: 1.8; }
 .playbackRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px; margin-top: 14px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--control-border); }
 .playbackRow > span { flex: 1 1 100%; font-size: 11px; line-height: 1.7; color: var(--secondary); }
-.deviceDescription { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 14px 0 0; overflow-wrap: anywhere; min-height: 38px; }
-.cameraPreview { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 150px; background: var(--media-backdrop); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.deviceDescription { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 12px 0 0; overflow-wrap: anywhere; min-height: 0; }
+.cameraPreview { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 150px; background: var(--media-backdrop); border: 1px solid var(--line); border-radius: var(--control-radius); overflow: hidden; }
 .cameraPreview video { display: block; width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
 .previewHint { display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; position: absolute; inset: 0; color: var(--media-foreground); }
 .previewHint > span { font-size: 12px; color: var(--media-foreground); }

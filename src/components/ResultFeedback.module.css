@@ -1,12 +1,12 @@
-.feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1px solid var(--line); padding: 18px 20px; border-radius: 10px; margin-top: 4px; }
+.feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--surface); border: 1px solid var(--line); padding: 16px 20px; border-radius: var(--panel-radius); margin-top: 4px; }
 .feedback > div:first-child { flex: 1; min-width: min(220px, 100%); }
 .feedback strong { font-size: 13px; color: var(--text); font-weight: 600; }
-.feedback p { color: var(--secondary); font-size: 12px; line-height: 1.8; margin: 7px 0 0; }
-.feedback input { min-width: min(180px, 100%); flex: 1; border: 1px solid var(--control-border); background: var(--surface); color: var(--text); padding: 10px 12px; border-radius: 6px; font-size: 12px; }
+.feedback p { color: var(--secondary); font-size: 12px; line-height: 1.8; margin: 4px 0 0; }
+.feedback input { min-width: min(180px, 100%); flex: 1; border: 1px solid var(--control-border); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: var(--control-radius); font-size: 12px; min-height: 36px; }
 .feedback input::placeholder { color: var(--muted); }
-.feedback input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 24%, transparent); outline-offset: 1px; border-color: var(--accent); }
+.feedback input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.buttons button { padding: 9px 12px; border: 1px solid var(--success-line); border-radius: 6px; background: var(--success-soft); color: var(--success); font-size: 12px; white-space: nowrap; }
+.buttons button { padding: 8px 12px; border: 1px solid var(--success-line); border-radius: var(--control-radius); background: var(--success-soft); color: var(--success); font-size: 12px; white-space: nowrap; min-height: 36px; }
 .buttons button:hover { border-color: var(--accent); }
 .buttons button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .buttons button:last-child { color: var(--warning); background: var(--warning-soft); border-color: var(--warning-line); }

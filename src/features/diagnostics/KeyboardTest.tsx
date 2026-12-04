@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactElement } from 'react';
-import { Check, CircleHelp, Keyboard, Pause, Play, RotateCcw } from 'lucide-react';
+import { Check, CircleHelp, Pause, Play, RotateCcw } from 'lucide-react';
 import { allKeyboardKeys, createKeyboardState, functionKeys, isLayoutCode, mainKeyboardRows, navigationKeys, numpadKeys, pressKey, releaseAllKeys, releaseKey, systemKeys, type KeyboardKey, type KeyboardState } from './keyboardLayout';
 import styles from './Diagnostics.module.css';
 import { ResultFeedback } from '../../components/ResultFeedback';
@@ -70,7 +70,7 @@ export function KeyboardTest(): ReactElement {
 
   return <section className={styles.module} aria-label="键盘检测">
     <div className={styles.introRow}>
-      <div><div className={styles.eyebrow}><Keyboard size={15} /> 键盘检测</div><h2>每一次按下，都清晰可见</h2><p>开始后逐个按下按键，查看响应与组合键。切换窗口时会释放按住状态，但不会清空已记录按键。</p></div>
+      <p>点击「开始检测」后逐个按键或测试组合键。切换窗口后会保留已测记录。</p>
       <div className={styles.actions}><label className={styles.keyboardOption}><input type="checkbox" data-testid="keyboard-keep-active" checked={continueAfterBlur} onChange={(event): void => setContinueAfterBlur(event.target.checked)} /><span>切换窗口后继续检测</span></label><button type="button" className={styles.secondaryButton} onClick={reset}><RotateCcw size={15} />重置</button><button type="button" className={styles.primaryButton} onClick={toggleActive}>{active ? <Pause size={15} /> : <Play size={15} />}{active ? '停止检测' : '开始检测'}</button></div>
     </div>
     <div className={styles.keyboardStats}>
@@ -81,14 +81,14 @@ export function KeyboardTest(): ReactElement {
     </div>
     <div className={styles.panel}>
       <div className={styles.panelHeader}><h3>标准 104 键布局</h3><div className={styles.legend}><span><i />未检测</span><span><i className={styles.testedDot} />已检测</span><span><i className={styles.pressedDot} />按住</span></div></div>
-      <div className={styles.keyboardScroll}>
+      <div className={styles.keyboardScroll} data-testid="keyboard-layout">
         <div className={styles.keyboard}>
           <div className={styles.mainKeyboard}><div className={styles.functionRow}>{functionKeys.map(renderKey)}</div>{mainKeyboardRows.map((row: KeyboardKey[], index: number): ReactElement => <div className={styles.keyRow} key={index}>{row.map(renderKey)}</div>)}</div>
           <div className={styles.navigationKeyboard}><div className={styles.systemRow}>{systemKeys.map(renderKey)}</div><div className={styles.navigationGrid}>{navigationKeys.map(renderKey)}</div></div>
           <div className={styles.numpadKeyboard}><div className={styles.numpadLabel}>数字键区</div><div className={styles.numpadGrid}>{numpadKeys.map(renderKey)}</div></div>
         </div>
       </div>
-      <div className={styles.progressTrack}><div style={{ width: `${state.tested.size / allKeyboardKeys.length * 100}%` }} /></div>
+      <div className={styles.progressTrack}><div style={{ transform: `scaleX(${state.tested.size / allKeyboardKeys.length})` }} /></div>
       <div className={styles.panelFooter}><span><Check size={14} />已覆盖 {Math.round(state.tested.size / allKeyboardKeys.length * 100)}% 的布局按键</span><span>长按自动重复不会累计次数</span></div>
     </div>
     <div className={styles.keyboardBottom}>

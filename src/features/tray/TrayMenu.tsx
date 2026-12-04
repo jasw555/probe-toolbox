@@ -56,7 +56,7 @@ export function TrayMenu(): ReactElement {
       <button type="button" role={action === 'widget' ? 'menuitemcheckbox' : 'menuitem'} aria-checked={action === 'widget' ? state.widgetEnabled : undefined}
         data-testid={`tray-${action}`} ref={(element): void => { buttons.current[index] = element; }} tabIndex={focused === index ? 0 : -1}
         className={`${styles.item} ${action === 'quit' ? styles.quit : ''}`} disabled={busy} onFocus={(): void => setFocused(index)} onClick={(): void => { void activate(action); }}>
-        <Icon size={14} strokeWidth={1.6} /><span>{label}</span>{action === 'widget' && state.widgetEnabled && <Check className={styles.check} size={13} />}
+        <Icon size={16} strokeWidth={1.6} /><span>{label}</span>{action === 'widget' && state.widgetEnabled && <Check className={styles.check} size={13} />}
       </button>
     </div>)}
   </section>;

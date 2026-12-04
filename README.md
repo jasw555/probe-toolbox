@@ -6,9 +6,9 @@ Probe your hardware, code your system. 深入底层，看见真实。
 
 ## 下载与运行
 
-**Probe v1.0** 是适用于 Windows 10 / 11 x64 的免安装程序。[下载 Windows 便携版](https://github.com/jasw555/probe-toolbox/releases/download/v1.0/Probe-v1.0-portable.exe) · [发布说明与 SHA-256 校验文件](https://github.com/jasw555/probe-toolbox/releases/tag/v1.0)
+**Probe v1.0.1** 是适用于 Windows 10 / 11 x64 的免安装程序。[下载 Windows 便携版](https://github.com/jasw555/probe-toolbox/releases/download/v1.0.1/Probe-v1.0.1-portable.exe) · [发布说明与 SHA-256 校验文件](https://github.com/jasw555/probe-toolbox/releases/tag/v1.0.1)
 
-1. 将 `Probe-v1.0-portable.exe` 保存到可写的文件夹或 U 盘，双击启动。
+1. 将 `Probe-v1.0.1-portable.exe` 保存到可写的文件夹或 U 盘，双击启动。
 2. 在左侧选择检测项目。使用麦克风或摄像头时，程序会请求本次访问权限。
 3. 在“检测结果”中导出需要保存的 HTML 报告或 JSON。默认点击关闭按钮会最小化到任务栏，顶部齿轮可将此行为改为退出或收起到托盘。
 
@@ -17,8 +17,14 @@ Probe your hardware, code your system. 深入底层，看见真实。
 此版本的 EXE 未签名。可以在下载目录运行以下命令，将结果与同一 Release 提供的 `.sha256` 文件核对。
 
 ```powershell
-Get-FileHash .\Probe-v1.0-portable.exe -Algorithm SHA256
+Get-FileHash .\Probe-v1.0.1-portable.exe -Algorithm SHA256
 ```
+
+## v1.0.1 更新
+
+- 电脑概览将设备信息与实时读数集中展示。窗口缩到 1080 × 700 时，仍能看到全部侧栏入口和完整的 104 键布局。
+- 温度趋势的最新采样对齐右端，首次采样显示为单点，缺测位置保留空隙。
+- 精简检测页和结果卡的重复说明，调整设置选项、托盘菜单、桌面悬浮窗和 HTML 检测报告的布局。
 
 ## 功能与使用
 
@@ -117,7 +123,7 @@ pnpm start
 pnpm package:portable
 ```
 
-`pnpm build` 执行类型检查，并分别构建前端、Electron 主进程和 preload。`pnpm package:portable` 使用 electron-builder 生成 Windows x64 便携程序。构建中间文件位于 `.build/release`，分发文件为 `release/Probe-v1.0-portable.exe` 和同名 `.sha256` 文件。应用的包版本为 `1.0.0`，界面、检测报告及 GitHub 标签显示 `v1.0`。
+`pnpm build` 执行类型检查，并分别构建前端、Electron 主进程和 preload。`pnpm package:portable` 使用 electron-builder 生成 Windows x64 便携程序。构建中间文件位于 `.build/release`，分发文件为 `release/Probe-v1.0.1-portable.exe` 和同名 `.sha256` 文件。应用的包版本为 `1.0.1`，界面、检测报告及 GitHub 标签显示 `v1.0.1`。
 
 ## 发布后续版本
 
